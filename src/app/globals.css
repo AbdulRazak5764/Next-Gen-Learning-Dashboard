@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ─────────────────────────────────────────── */
+:root {
+  --bg-base: #080b11;
+  --bg-surface: #0d1117;
+  --bg-elevated: #131820;
+  --bg-card: #161c26;
+  --bg-card-hover: #1c2333;
+
+  --accent-primary: #818cf8;   /* indigo-400 */
+  --accent-secondary: #a78bfa; /* violet-400 */
+  --accent-cyan: #22d3ee;      /* cyan-400 */
+  --accent-green: #34d399;     /* emerald-400 */
+  --accent-amber: #fbbf24;     /* amber-400 */
+  --accent-rose: #f87171;      /* rose-400 */
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #475569;
+
+  --border-subtle: rgba(255,255,255,0.06);
+  --border-glow: rgba(129,140,248,0.25);
+
+  --glow-primary: 0 0 30px rgba(129,140,248,0.15), 0 0 60px rgba(129,140,248,0.08);
+  --glow-hover: 0 0 40px rgba(129,140,248,0.25), 0 4px 32px rgba(0,0,0,0.6);
+
+  --radius-card: 16px;
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 68px;
+}
+
+/* ─── Base Reset ────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Custom Scrollbar ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-elevated);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────── */
+@keyframes pulse-skeleton {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 0.8; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes streak-glow {
+  0%, 100% { box-shadow: 0 0 8px var(--accent-amber), 0 0 16px rgba(251,191,36,0.3); }
+  50%       { box-shadow: 0 0 16px var(--accent-amber), 0 0 32px rgba(251,191,36,0.5); }
+}
+
+@keyframes heatmap-pop {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.1); opacity: 0.9; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ─── Utility Classes ───────────────────────────────────────── */
+.skeleton-pulse {
+  animation: pulse-skeleton 1.8s ease-in-out infinite;
+  background: linear-gradient(90deg, var(--bg-elevated), var(--bg-card), var(--bg-elevated));
+  background-size: 200% 100%;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary), var(--accent-cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.card-glass {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(12px);
+}
+
+.glow-ring {
+  box-shadow: var(--glow-primary);
+}
+
+.streak-flame {
+  animation: streak-glow 2s ease-in-out infinite;
+}
+
+/* ─── Noise texture overlay for cards ──────────────────────── */
+.card-noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* ─── Layout helpers ────────────────────────────────────────── */
+.sidebar-width { width: var(--sidebar-width); }
+.sidebar-collapsed-width { width: var(--sidebar-collapsed); }
+
+/* ─── Bento grid ────────────────────────────────────────────── */
+.bento-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto;
+}
+
+@media (max-width: 1024px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Heatmap ───────────────────────────────────────────────── */
+.heatmap-cell {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  transition: transform 0.15s ease;
+}
+.heatmap-cell:hover {
+  transform: scale(1.4);
+  z-index: 1;
+}
